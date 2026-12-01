@@ -77,11 +77,13 @@ typedef struct
 
 static void * default_alloc (size_t size, int zero, void * user_data)
 {
+   (void) user_data;
    return zero ? calloc (1, size) : malloc (size);
 }
 
 static void default_free (void * ptr, void * user_data)
 {
+   (void) user_data;
    free (ptr);
 }
 
@@ -723,6 +725,12 @@ json_value * json_parse_ex (json_settings * settings,
                         break;
                      }
 
+                     /* Intentional fall through: no comma was seen, so
+                        this byte is unexpected inside the object. A
+                        plain "fall through" comment does not silence
+                        -Wimplicit-fallthrough here (GCC 13 misses it
+                        after a compound if), so use the attribute. */
+                     __attribute__((fallthrough));
                   default:
                      sprintf (error, "%d:%d: Unexpected `%c` in object", line_and_col, b);
                      goto e_failed;
