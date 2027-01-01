@@ -956,7 +956,7 @@ main(int argc, char **argv)
     char *obfs_uri   = NULL;
     char *http_method= NULL;
 
-    srand(time(NULL));
+    srand(time(NULL) ^ getpid());
 
     int remote_num = 0;
     ss_addr_t remote_addr[MAX_REMOTE_NUM];

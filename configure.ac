@@ -2,7 +2,7 @@ dnl                                               -*- Autoconf -*-
 dnl Process this file with autoconf to produce a configure script.
 
 AC_PREREQ([2.67])
-AC_INIT([simple-obfs], [0.0.13], [https://github.com/kenzok8/simple-obfs/issues])
+AC_INIT([simple-obfs], [0.0.14], [https://github.com/kenzok8/simple-obfs/issues])
 AC_CONFIG_SRCDIR([src/encrypt.c])
 AC_CONFIG_HEADERS([config.h])
 AC_CONFIG_AUX_DIR(auto)
@@ -41,9 +41,7 @@ AC_PROG_CC
 AM_PROG_CC_C_O
 AC_PROG_INSTALL
 AC_PROG_LN_S
-AC_PROG_LIBTOOL
 AC_PROG_MAKE_SET
-AC_LANG_SOURCE
 
 dnl Add library for mingw
 case $host in
@@ -57,9 +55,6 @@ case $host in
   *)
     ;;
 esac
-
-dnl Checks for TLS
-AX_TLS([:], [:])
 
 dnl Checks for inet_ntop
 ss_FUNC_INET_NTOP
@@ -177,28 +172,22 @@ AC_TYPE_SSIZE_T
 
 dnl Checks for header files.
 AC_HEADER_ASSERT
-AC_HEADER_STDC
 AC_HEADER_SYS_WAIT
 
 dnl Checks for typedefs, structures, and compiler characteristics.
-AC_C_CONST
 AC_TYPE_PID_T
 AC_TYPE_SIZE_T
-AC_TYPE_SSIZE_T
 AC_TYPE_UINT16_T
 AC_TYPE_UINT8_T
-AC_HEADER_TIME
 
 dnl Checks for library functions.
 AC_FUNC_FORK
-AC_FUNC_SELECT_ARGTYPES
-AC_TYPE_SIGNAL
 AC_CHECK_FUNCS([memset select setresuid setreuid strerror getpwnam_r setrlimit])
 
 AC_CHECK_LIB(socket, connect)
 
 dnl Checks for library functions.
-AC_CHECK_FUNCS([malloc memset socket])
+AC_CHECK_FUNCS([malloc socket])
 
 AC_ARG_WITH(ev,
   AS_HELP_STRING([--with-ev=DIR], [use a specific libev library]),

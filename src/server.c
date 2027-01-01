@@ -1177,6 +1177,8 @@ main(int argc, char **argv)
     char *obfs_host = NULL;
     char *http_method = NULL;
 
+    srand(time(NULL) ^ getpid());
+
     char *ss_remote_host = getenv("SS_REMOTE_HOST");
     char *ss_remote_port = getenv("SS_REMOTE_PORT");
     char *ss_local_host  = getenv("SS_LOCAL_HOST");
